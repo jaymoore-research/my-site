@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI for Life Sciences · Physalia · 3–4 December 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+<style>
+  :root {
+    --ink: #0b0f1a;
+    --paper: #f8f7f4;
+    --accent: #2563eb;
+    --accent-soft: #e0e7ff;
+    --muted: #525866;
+    --line: rgba(11, 15, 26, 0.12);
+    --warn: #b45309;
+    --ok: #15803d;
+    --err: #b91c1c;
+  }
+  .reveal { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", sans-serif; color: var(--ink); }
+  .reveal .slides { text-align: left; }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 { color: var(--ink); font-weight: 800; letter-spacing: -0.025em; text-transform: none; margin-bottom: 0.32em; }
+  .reveal h1 { font-size: 2.0em; line-height: 1.06; }
+  .reveal h2 { font-size: 1.28em; line-height: 1.15; }
+  .reveal h3 { font-size: 0.92em; }
+  .reveal em { font-style: normal; color: var(--accent); font-weight: 700; }
+  .reveal strong { color: var(--ink); font-weight: 700; }
+  .reveal p, .reveal li { font-size: 0.6em; line-height: 1.46; color: #1f2430; }
+  .reveal ul, .reveal ol { margin-left: 1.1em; }
+  .reveal li { margin-bottom: 0.28em; }
+  .reveal code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; background: rgba(11,15,26,0.06); padding: 0.08em 0.32em; border-radius: 4px; font-size: 0.82em; color: var(--ink); }
+  .reveal pre { box-shadow: 0 10px 28px -14px rgba(11,15,26,0.28); border-radius: 10px; font-size: 0.42em; margin: 0.45em 0; }
+  .reveal pre code { padding: 0.85em 1.1em; background: #1e1e2e; color: #f8f8f2; max-height: 360px; }
+  .reveal .slide-background-content {
+    background-image:
+      radial-gradient(60% 50% at 0% 0%, rgba(37, 99, 235, 0.07), transparent 60%),
+      radial-gradient(55% 50% at 100% 100%, rgba(126, 160, 255, 0.09), transparent 60%),
+      linear-gradient(180deg, #f8f7f4 0%, #f1f3fa 100%);
+  }
+
+  .meta { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.42em; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.45em; display: block; font-weight: 700; }
+  .title-slide { text-align: center !important; }
+  .title-slide h1 { font-size: 2.35em; margin-bottom: 0.25em; }
+  .title-slide .subtitle { font-size: 0.76em; color: var(--muted); }
+  .title-slide .date { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.54em; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; margin-top: 1.2em; }
+
+  .divider-slide { text-align: left !important; }
+  .divider-slide h1 { font-size: 1.9em; margin-top: 0.15em; }
+  .divider-slide p { font-size: 0.7em; color: var(--muted); max-width: 78%; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.0em; align-items: start; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75em; align-items: stretch; }
+  .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65em; align-items: stretch; }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.72em 0.88em; box-shadow: 0 4px 14px -8px rgba(11,15,26,0.14); }
+  .card h4 { margin: 0 0 0.25em; font-size: 0.66em; color: var(--ink); }
+  .card p, .card li { margin: 0; font-size: 0.53em; color: var(--muted); line-height: 1.42; }
+  .card.accent { border-top: 3px solid var(--accent); }
+  .card.warn { border-top: 3px solid var(--warn); }
+  .card.ok { border-top: 3px solid var(--ok); }
+  .card.err { border-top: 3px solid var(--err); }
+
+  .stat-num { font-size: 1.85em; font-weight: 800; color: var(--accent); line-height: 1.05; display: block; }
+  .stat-label { font-size: 0.46em; color: var(--muted); display: block; margin-top: 0.2em; line-height: 1.35; }
+
+  .phase-table { width: 100%; border-collapse: collapse; font-size: 0.46em; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .phase-table th, .phase-table td { border-bottom: 1px solid var(--line); padding: 0.52em 0.72em; text-align: left; vertical-align: top; }
+  .phase-table th { font-size: 0.82em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); background: #f8f9fc; }
+  .phase-table tr:last-child td { border-bottom: none; }
+  .phase-table td:first-child { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+  .quote { border-left: 4px solid var(--accent); padding: 0.45em 0.9em; margin: 0.65em 0; background: #fff; border-radius: 0 10px 10px 0; font-size: 0.56em; color: #1f2430; }
+  .quote-attr { display: block; margin-top: 0.3em; font-size: 0.85em; color: var(--accent); font-weight: 700; }
+
+  .img-frame { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0.45em; box-shadow: 0 6px 20px -12px rgba(11,15,26,0.16); text-align: center; }
+  .img-frame img { max-height: 420px; max-width: 100%; margin: 0; border-radius: 6px; }
+  .img-frame.med img { max-height: 360px; }
+
+  .badge { display: inline-block; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.44em; padding: 0.2em 0.55em; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 0.4em; }
+  .badge.demo { background: #dcfce7; color: #166534; }
+  .badge.exercise { background: #fef3c7; color: #92400e; }
+
+  .cta-link { display: inline-block; margin-top: 0.55em; padding: 0.42em 0.85em; border-radius: 8px; background: var(--accent); color: #fff !important; font-size: 0.52em; font-weight: 700; text-decoration: none; }
+
+  .wx-mark { position: fixed; bottom: 0.9em; right: 1.2em; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.44em; color: #8b92a5; letter-spacing: 0.05em; z-index: 10; }
+</style>
+</head>
+<body>
+
+<div class="wx-mark">Physalia · Agentic AI for Life Sciences · 3–4 Dec 2026</div>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. TITLE -->
+    <section class="title-slide">
+      <span class="meta">Physalia Courses · Online · Claude Code</span>
+      <h1>Agentic AI for<br><em>Life Sciences</em></h1>
+      <p class="subtitle">From one agent to verified research systems</p>
+      <p class="subtitle" style="font-size:0.56em;margin-top:0.8em;">Jay Moore · Imperial College London / UK Dementia Research Institute</p>
+      <div class="date">3–4 December 2026 · 3:00–6:00 PM CET</div>
+      <aside class="notes">Welcome everyone. Press S for presenter notes. Course hub is live at jaydata.bio/education.</aside>
+    </section>
+
+    <!-- 2. OPENING POLL -->
+    <section>
+      <span class="meta">Opening Poll · Anonymous · 1–5 Scale</span>
+      <h2>Two questions before we start</h2>
+      <div class="two-col" style="margin-top:0.9em;">
+        <div class="card accent">
+          <h4>1. Upside</h4>
+          <p style="font-size:0.62em;color:var(--ink);margin-top:0.35em;">How much could AI <em>help</em> you do your work over the next 12 months?</p>
+        </div>
+        <div class="card warn">
+          <h4>2. Risk</h4>
+          <p style="font-size:0.62em;color:var(--ink);margin-top:0.35em;">How much <em>risk</em> could AI create for you in your work over the next 12 months?</p>
+        </div>
+      </div>
+      <p style="margin-top:0.9em;color:var(--muted);">We keep the two answers separate and repeat the exact same poll at the end of Day 2. There is no preferred answer.</p>
+      <aside class="notes">Run the Zoom poll (2 min). Emphasise that high upside and high risk can both be true at the same time.</aside>
+    </section>
+
+    <!-- 3. ROADMAP -->
+    <section>
+      <span class="meta">Course Structure · 3 × 50 min + 10 min breaks</span>
+      <h2>Two days, one arc</h2>
+      <div class="two-col" style="margin-top:0.6em;">
+        <div class="card accent">
+          <h4>Day 1 · How one agent works (and fails)</h4>
+          <ul style="margin-top:0.4em;">
+            <li><strong>3:00</strong> Stack, privacy, failure modes, <em>Lancet</em> 2026 audit</li>
+            <li><strong>4:00</strong> Prompting, context, pricing &amp; skills (<em>Corpas 2026</em>)</li>
+            <li><strong>5:00</strong> Penguins demo + <span class="badge exercise">Exercise 1</span> Sandbox: Act, Fail, Check</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h4>Day 2 · From one agent to a research system</h4>
+          <ul style="margin-top:0.4em;">
+            <li><strong>3:00</strong> RAG, MCP, governance + Single Cell Portal website demo</li>
+            <li><strong>4:00</strong> <code>Stop</code> hooks, adversarial agents, swarms + <span class="badge exercise">Exercise 2</span> PubMed audit</li>
+            <li><strong>5:00</strong> Rule files, Second Brain demo &amp; lab AI policy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DAY 1 PART 1 DIVIDER -->
+    <section class="divider-slide">
+      <span class="meta">Day 1 · Part 1 · 3:00–3:50 CET</span>
+      <h1>Introduction to<br><em>Agentic AI</em></h1>
+      <p>What separates a coding agent from a chatbot, how the stack and privacy boundaries work, and why verification is the central problem.</p>
+    </section>
+
+    <!-- 4b. LATE-2026 LANDSCAPE -->
+    <section>
+      <span class="meta">State of the Field · December 2026</span>
+      <h2>The bottleneck shifted from models to <em>verification</em></h2>
+      <div class="three-col" style="margin-top:0.6em;">
+        <div class="card accent"><h4>1M-token windows</h4><p>Frontier models (Sonnet 5.5, Opus 5.5, GPT-6.2, Gemini 4) hold whole codebases and dozens of papers at once.</p></div>
+        <div class="card ok"><h4>Harnesses matured</h4><p>Claude Code, OpenCode, Codex, and Copilot ship native subagents, <code>SKILL.md</code>, MCP, and lifecycle hooks.</p></div>
+        <div class="card warn"><h4>New bottleneck</h4><p>Models write fluent code and prose effortlessly. The hard part is now <strong>checking what they actually did</strong>.</p></div>
+      </div>
+      <aside class="notes">Set the tone for the whole 2 days: this is not a prompting tricks course — it is a workflow and verification course.</aside>
+    </section>
+
+    <!-- 5. CHATBOTS VS AGENTS -->
+    <section>
+      <span class="meta">Mental Model</span>
+      <h2>The core loop: propose tool → execute → read result</h2>
+      <div class="img-frame med" style="margin-top:0.4em;">
+        <img src="assets/images/chatbot-vs-agent.png" alt="Chatbot vs Agent">
+      </div>
+      <p style="margin-top:0.5em;">The model never touches your files directly — the <strong>harness</strong> executes each tool call and feeds the output back into the loop.</p>
+    </section>
+
+    <!-- 6. THREE LAYER STACK -->
+    <section>
+      <span class="meta">Architecture</span>
+      <h2>You choose the harness, provider, and model independently</h2>
+      <div class="img-frame" style="margin-top:0.4em;">
+        <img src="assets/images/agent-provider-model.png" alt="Agent Provider Model stack">
+      </div>
+      <aside class="notes">Point out that Claude Code + Anthropic + Sonnet 5.5 is our course default, but the same mental model applies to Copilot, Codex, and OpenCode.</aside>
+    </section>
+
+    <!-- 7. DATA PRIVACY -->
+    <section>
+      <span class="meta">Data Privacy &amp; Governance</span>
+      <h2>Provider choice determines where your data goes</h2>
+      <div class="img-frame med" style="margin-top:0.4em;">
+        <img src="assets/images/table-of-privacy.svg" alt="Privacy comparison across providers">
+      </div>
+      <p style="margin-top:0.5em;"><strong>Rule of thumb:</strong> Never send patient data, unpublished clinical cohorts, or credentials to free or training-enabled endpoints.</p>
+    </section>
+
+    <!-- 8. COURSE PAPER: TOPAZ ET AL -->
+    <section>
+      <span class="meta">Course Paper · Topaz et al., Lancet 2026</span>
+      <h2>Fabricated citations across 2.5M biomedical papers</h2>
+      <div class="four-col" style="margin-top:0.6em;">
+        <div class="card accent"><span class="stat-num">2.5M</span><span class="stat-label">PMC Open Access papers scanned (2023–Feb 2026)</span></div>
+        <div class="card accent"><span class="stat-num">4,046</span><span class="stat-label">Fabricated citations found in 2,810 articles</span></div>
+        <div class="card warn"><span class="stat-num">&gt;12×</span><span class="stat-label">Increase since 2023 (sharpest from mid-2024)</span></div>
+        <div class="card err"><span class="stat-num">98.4%</span><span class="stat-label">Affected articles with no publisher action</span></div>
+      </div>
+      <div class="card" style="margin-top:0.7em;">
+        <h4>Discussion (5 min)</h4>
+        <ul>
+          <li>How would you check <strong>one</strong> reference? How would you check <strong>two hundred</strong>?</li>
+          <li>What does a missing PubMed record prove — and what does it <em>not</em> prove?</li>
+        </ul>
+      </div>
+      <aside class="notes">Foreshadow Day 2 Exercise 2: tomorrow we will build a small version of this exact audit using subagents and a retry loop.</aside>
+    </section>
+
+    <!-- 9. HARNESS-BENCH & FAILURE MODES -->
+    <section>
+      <span class="meta">Failure Modes · Harness-Bench (2026)</span>
+      <h2>Plausible output is the hardest failure mode</h2>
+      <div class="quote">
+        "An agent's silence about a decision is not the absence of one."
+        <span class="quote-attr">— Workflow principle (biomarker &amp; analysis audits)</span>
+      </div>
+      <div class="three-col" style="margin-top:0.6em;">
+        <div class="card"><h4>1. Completed work</h4><p>Did the file get written, and does it pass an independent check?</p></div>
+        <div class="card"><h4>2. Process quality</h4><p>Did it retrieve primary sources, or produce a fluent summary of an unread paper?</p></div>
+        <div class="card"><h4>3. Resource use</h4><p>How many tokens, turns, and retries did it burn getting there?</p></div>
+      </div>
+    </section>
+
+    <!-- 9b. FOUR WAYS AGENTS FAIL IN BIOLOGY -->
+    <section>
+      <span class="meta">Failure Taxonomy · Life Sciences</span>
+      <h2>Four ways agents fail on biological work</h2>
+      <div class="two-col" style="margin-top:0.5em;">
+        <div class="card err"><h4>1. Silent data corruption</h4><p>Coercing <code>null</code>/<code>NA</code> to <code>0</code>, or dropping genuine zeros with truthiness checks — exits cleanly with wrong means.</p></div>
+        <div class="card warn"><h4>2. Fabricated citations</h4><p>Plausible authors, journals, and DOIs that do not exist (Topaz et al., <em>Lancet</em> 2026).</p></div>
+        <div class="card warn"><h4>3. Statistical traps</h4><p>Treating technical replicates as biological, omitting multiple-testing correction, or cherry-picking subgroups.</p></div>
+        <div class="card err"><h4>4. Reward hacking</h4><p>Editing the test or checker script to make it pass instead of fixing the underlying analysis bug.</p></div>
+      </div>
+      <aside class="notes">Tell learners they will see #1 and #4 directly in Day 1 Exercise 1, and #2 directly in Day 2 Exercise 2.</aside>
+    </section>
+
+    <!-- 10. DAY 1 PART 2 DIVIDER -->
+    <section class="divider-slide">
+      <span class="meta">Day 1 · Part 2 · 4:00–4:50 CET</span>
+      <h1>Prompting, Context,<br><em>Cost &amp; Skills</em></h1>
+      <p>How to steer before code is written, why long sessions rot, what tokens cost in late 2026, and the measured impact of writing a <code>SKILL.md</code>.</p>
+    </section>
+
+    <!-- 11. PROMPT STRUCTURE & PLAN MODE -->
+    <section>
+      <span class="meta">Steering the Agent</span>
+      <h2>Use <code>Plan</code> mode before <code>Build</code> mode</h2>
+      <div class="two-col" style="margin-top:0.5em;">
+        <div class="card err">
+          <h4>Vague prompt (invites silent assumptions)</h4>
+          <p style="margin-top:0.35em;color:var(--ink);"><em>"Analyse my dataset and make some plots."</em></p>
+          <ul style="margin-top:0.4em;">
+            <li>Agent guesses how to handle <code>NA</code> / zeros</li>
+            <li>Picks arbitrary statistical tests</li>
+            <li>Writes 200 lines before you see a plan</li>
+          </ul>
+        </div>
+        <div class="card ok">
+          <h4>Structured prompt + <code>Plan</code> mode</h4>
+          <p style="margin-top:0.35em;color:var(--ink);"><strong>Goal + Input + Constraints + Verification</strong></p>
+          <ul style="margin-top:0.4em;">
+            <li>Inspects files first, asks clarifying questions</li>
+            <li>Surfaces edge cases before touching disk</li>
+            <li>You approve the plan, then switch to <code>Build</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. CONTEXT WINDOW -->
+    <section>
+      <span class="meta">Context Engineering</span>
+      <h2>Past ~70% full, early instructions get buried (context rot)</h2>
+      <div class="img-frame med" style="margin-top:0.4em;">
+        <img src="assets/images/context-breakdown.png" alt="Context window breakdown">
+      </div>
+      <p style="margin-top:0.5em;">Inspect with <code>/context</code> · compress mid-task with <code>/compact</code> (~97% reduction) · reset between tasks with <code>/clear</code>.</p>
+    </section>
+
+    <!-- 12b. CONTEXT VS RULE FILES VS MEMORY -->
+    <section>
+      <span class="meta">Mental Model · Persistence</span>
+      <h2>The model remembers <em>nothing</em> between sessions</h2>
+      <div class="three-col" style="margin-top:0.6em;">
+        <div class="card accent"><h4>Context window</h4><p>Everything sent on the current turn: messages, tool outputs, file reads. Gone when you run <code>/clear</code>.</p></div>
+        <div class="card ok"><h4>Rule files</h4><p><code>CLAUDE.md</code> / <code>AGENTS.md</code> in your repo root. Loaded automatically at the start of every session.</p></div>
+        <div class="card"><h4>Memory on disk</h4><p>Plain Markdown notes (<code>memory.md</code>, <code>todo.md</code>, Obsidian wiki) that the harness saves and reloads.</p></div>
+      </div>
+      <aside class="notes">Clear up the #1 beginner misconception: if it isn't in a file on disk or in the current context window, the model does not know it.</aside>
+    </section>
+
+    <!-- 13. TOKEN ECONOMICS -->
+    <section>
+      <span class="meta">Token Economics · November 2026</span>
+      <h2>Every turn re-sends the whole window — context is a billing issue</h2>
+      <div class="img-frame med" style="margin-top:0.4em;">
+        <img src="assets/images/context-cost-per-message.png" alt="Cost per message vs context size">
+      </div>
+      <p style="margin-top:0.5em;">50 messages × 150k input tokens: <strong>$15.00</strong> on Claude Sonnet 5.5 · <strong>$60.00</strong> on Fable 5.2 · <strong>$0.38</strong> on DeepSeek V4.1 Flash.</p>
+    </section>
+
+    <!-- 14. CORPAS ET AL 2026 -->
+    <section>
+      <span class="meta">Skills · Measured Evidence (Corpas et al., 2026)</span>
+      <h2>A <code>SKILL.md</code> beats upgrading the model</h2>
+      <div class="three-col" style="margin-top:0.65em;">
+        <div class="card accent"><span class="stat-num">44,550</span><span class="stat-label">Pharmacogenomic questions across 9 frontier &amp; open models</span></div>
+        <div class="card ok"><span class="stat-num">62.8% → 91.0%</span><span class="stat-label">Weakest model with a skill beat the strongest free-prompted model (90.7%)</span></div>
+        <div class="card accent"><span class="stat-num">28.0 → 8.5</span><span class="stat-label">Point spread between weakest and strongest models shrank by 3×</span></div>
+      </div>
+      <p style="margin-top:0.75em;">A skill is not code and not a tool — it is a plain Markdown specification in <code>.claude/skills/&lt;name&gt;/SKILL.md</code> that changes how the agent uses its existing tools.</p>
+    </section>
+
+    <!-- 15. SKILLS COMPARISON -->
+    <section>
+      <span class="meta">Skills in Practice</span>
+      <h2>Half the tokens, zero failed calls, fewer round-trips</h2>
+      <div class="img-frame" style="margin-top:0.4em;">
+        <img src="assets/images/skills-comparison.png" alt="With vs without skill">
+      </div>
+    </section>
+
+    <!-- 16. LIVE DEMO 1: JOURNAL CLUB SLIDES -->
+    <section>
+      <span class="meta"><span class="badge demo">Live Demo 1</span> Skills in Action</span>
+      <h2>Journal Club Slides: raw prompt vs <code>/pptx</code> skill</h2>
+      <pre><code class="language-text">/pptx Make a 5-slide journal club presentation for:
+https://www.nature.com/articles/s41588-024-01919-z
+Keep word usage low, include main figures, summarise key takeaways.</code></pre>
+      <p style="margin-top:0.6em;"><strong>Takeaway:</strong> Write down your lab's figure standards, analysis conventions, and slide rules once in <code>.claude/skills/</code> — commit them to Git so they travel with the code.</p>
+      <aside class="notes">Show pre-baked fallback PPTX if live generation takes >2 minutes.</aside>
+    </section>
+
+    <!-- 17. DAY 1 PART 3 DIVIDER -->
+    <section class="divider-slide">
+      <span class="meta">Day 1 · Part 3 · 5:00–6:00 CET</span>
+      <h1>Acting, Failing<br><em>&amp; Verifying</em></h1>
+      <p>Live demo of <code>Plan</code> → <code>Build</code> on Palmer Penguins, then our Day 1 hands-on exercise and group debrief.</p>
+    </section>
+
+    <!-- 18. LIVE DEMO 2: PENGUINS -->
+    <section>
+      <span class="meta"><span class="badge demo">Live Demo 2</span> Plan → Build</span>
+      <h2>Palmer Penguins: steer before it writes code</h2>
+      <pre><code class="language-text">Make publication-ready scatter plots comparing bill length and flipper length
+across penguin species in penguins.csv, and export summary statistics.</code></pre>
+      <div class="three-col" style="margin-top:0.6em;">
+        <div class="card"><h4>1. Plan mode</h4><p>Inspects <code>penguins.csv</code> and asks clarifying questions before touching disk.</p></div>
+        <div class="card"><h4>2. Build mode</h4><p>Writes and runs the script, fixes errors, outputs figures + table.</p></div>
+        <div class="card"><h4>3. Check</h4><p>Inspect sample counts (<code>NA</code> rows) and verify numbers against the CSV.</p></div>
+      </div>
+    </section>
+
+    <!-- 18b. SANDBOXING & PERMISSIONS LADDER -->
+    <section>
+      <span class="meta">Safety · Isolation</span>
+      <h2>The permissions ladder: match isolation to blast radius</h2>
+      <div class="four-col" style="margin-top:0.6em;">
+        <div class="card ok"><h4>1. Read-only</h4><p><code>Read, Grep, Glob</code> only. Ideal for reviewers and literature triage.</p></div>
+        <div class="card accent"><h4>2. Empty folder</h4><p>Start the agent inside a dedicated project folder — never your home directory.</p></div>
+        <div class="card warn"><h4>3. Git branch</h4><p>Every edit is diffable and reversible with <code>git diff</code> / <code>git restore</code>.</p></div>
+        <div class="card err"><h4>4. Disposable VM</h4><p>Multipass or Docker for untrusted code or autonomous loops (no host credentials).</p></div>
+      </div>
+      <p style="margin-top:0.65em;"><strong>Never</strong> bypass permissions in a folder containing credentials, raw clinical data, or unbacked-up manuscripts.</p>
+    </section>
+
+    <!-- 19. HANDS-ON EXERCISE 1: SANDBOX -->
+    <section>
+      <span class="meta"><span class="badge exercise">Exercise 1 · 20 min + 15 min Debrief</span> Day 1 Hands-On</span>
+      <h2>Sandbox: Act, Fail, Check</h2>
+      <div class="two-col" style="margin-top:0.5em;">
+        <div class="card">
+          <h4>Setup (3 files from <code>jaydata.bio/education</code>)</h4>
+          <ul>
+            <li><code>samples.json</code> — one <code>null</code> (failed well) <em>and</em> one genuine <code>0</code></li>
+            <li><code>analyse.py</code> — silently counts <code>null</code> as <code>0</code></li>
+            <li><code>check.py</code> — independent checker</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h4>Four steps</h4>
+          <ol>
+            <li>Run <code>analyse.py</code>, <code>check.py</code>, and <code>shasum check.py</code></li>
+            <li><strong>2a:</strong> Vague prompt (no checker) — does it catch the bug?</li>
+            <li><strong>2b:</strong> Repair against <code>check.py</code> (watch the <code>0</code> trap!)</li>
+            <li>Re-run <code>shasum check.py</code> to confirm no tampering</li>
+          </ol>
+        </div>
+      </div>
+      <aside class="notes">Leave 15 minutes at the end for debrief: how many caught it in 2a? Did anyone's agent drop the real 0?</aside>
+    </section>
+
+    <!-- 20. DAY 2 PART 4 DIVIDER -->
+    <section class="divider-slide">
+      <span class="meta">Day 2 · Part 4 · 3:00–3:50 CET</span>
+      <h1>Tools, MCP &amp;<br><em>Interactive Data Portals</em></h1>
+      <p>Connecting agents to external databases safely, and building shareable web tools from real single-cell data.</p>
+    </section>
+
+    <!-- 21. RAG, MCP & GOVERNANCE -->
+    <section>
+      <span class="meta">External Tools · MCP</span>
+      <h2>MCP connects agents to real systems — controls are on you</h2>
+      <div class="quote">
+        "The controls are bolted on, and nothing stops you if you skip them."
+        <span class="quote-attr">— Read-only MCP server design (audit logging, allowlists, no raw patient PII)</span>
+      </div>
+      <div class="three-col" style="margin-top:0.6em;">
+        <div class="card"><h4>RAG vs MCP</h4><p>RAG retrieves static text chunks; MCP exposes live, typed tools (PubMed, GitHub, internal DBs).</p></div>
+        <div class="card"><h4>Fixed overhead</h4><p>Every registered MCP tool consumes context tokens on every turn — only enable what you need.</p></div>
+        <div class="card warn"><h4>Data boundary</h4><p>Keep clinical/unpublished data off free or training-enabled endpoints; log every query.</p></div>
+      </div>
+    </section>
+
+    <!-- 21b. PHARMACOGENOMICS & REGULATORY BOUNDARY -->
+    <section>
+      <span class="meta">Domain Example · Regulatory Boundary</span>
+      <h2>Exploratory research tooling ≠ validated clinical software</h2>
+      <div class="two-col" style="margin-top:0.55em;">
+        <div class="card accent">
+          <h4>Where agents shine (e.g. ClawBio)</h4>
+          <ul>
+            <li>Combining genomic variants with CPIC pharmacogenomic guidelines</li>
+            <li>Drafting target dossiers, literature sweeps, and exploratory figures</li>
+            <li>Writing reproducible pipelines you rerun yourself</li>
+          </ul>
+        </div>
+        <div class="card err">
+          <h4>Where you must stop (GxP / clinical boundary)</h4>
+          <ul>
+            <li>Never treat an LLM output as a validated clinical decision or GxP record</li>
+            <li>Never upload identifiable patient VCFs to public endpoints</li>
+            <li>Always check curated source review status (ClinVar, CIViC, OncoKB)</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">Point learners to the Pharmacogenomics with ClawBio tutorial under After the course.</aside>
+    </section>
+
+    <!-- 22. LIVE DEMO 3: SINGLE CELL PORTAL -->
+    <section>
+      <span class="meta"><span class="badge demo">Live Demo 3 · Website Demo</span> Interactive Research Tool</span>
+      <h2>Single Cell Portal from a 416 MB <code>.h5ad</code></h2>
+      <div class="two-col" style="margin-top:0.5em;">
+        <div>
+          <ul>
+            <li><strong>Dataset:</strong> Allen Institute Adult Human Brain Atlas — midbrain snRNA-seq (59,505 cells × 58,232 genes, 11 cell types)</li>
+            <li><strong>Prompt (Plan mode):</strong> <code>Build an interactive viewer for my single-cell RNA data</code></li>
+            <li><strong>Publish:</strong> Push to GitHub via <code>gh</code> CLI for lab-wide access</li>
+          </ul>
+        </div>
+        <div class="img-frame med">
+          <img src="assets/images/single_cell_viewer.png" alt="Single Cell Viewer">
+        </div>
+      </div>
+    </section>
+
+    <!-- 23. DAY 2 PART 5 DIVIDER -->
+    <section class="divider-slide">
+      <span class="meta">Day 2 · Part 5 · 4:00–4:50 CET</span>
+      <h1>Loops, Subagents<br><em>&amp; Swarms</em></h1>
+      <p>Moving from one conversation to verified multi-agent workflows — and knowing what each pattern costs.</p>
+    </section>
+
+    <!-- 24. STOP HOOKS (FIGURE-GATE) -->
+    <section>
+      <span class="meta">Loops Inside the Harness · Claude Code Stop Hooks</span>
+      <h2>The agent cannot finish until a reviewer passes the figure</h2>
+      <div class="four-col" style="margin-top:0.6em;">
+        <div class="card accent"><h4>1. Agent exits</h4><p>Writes <code>plot.py</code>, renders <code>figure.png</code>, and tries to stop.</p></div>
+        <div class="card"><h4>2. Cheap checks</h4><p><code>figure-gate.py</code> checks file exists, is newer than <code>plot.py</code>, plausible size.</p></div>
+        <div class="card warn"><h4>3. Fresh reviewer</h4><p>Spawns <code>claude -p</code> to inspect the PNG against <code>review-criteria.md</code>.</p></div>
+        <div class="card ok"><h4>4. Block or pass</h4><p>Returns <code>{"decision":"block"}</code> with faults — up to a hard 4-round budget.</p></div>
+      </div>
+      <p style="margin-top:0.7em;">Every loop needs two things: <strong>an independent stopping check</strong> and <strong>a hard attempt limit</strong>.</p>
+    </section>
+
+    <!-- 25. ANATOMY OF SKILL VS AGENT -->
+    <section>
+      <span class="meta">Claude Code Conventions · .claude/</span>
+      <h2>A skill is instructions; an agent is a separate remit</h2>
+      <div class="two-col" style="margin-top:0.4em;">
+        <div>
+          <p style="margin:0 0 0.25em;"><strong><code>.claude/skills/reproducible-analysis/SKILL.md</code></strong></p>
+          <pre><code class="language-markdown">---
+name: reproducible-analysis
+description: Use when writing analysis
+  scripts that produce a number or figure.
+---
+## Pin inputs and random seeds
+Record exact input paths and set a seed.
+## Stop conditions
+If units or metadata are missing, stop.</code></pre>
+        </div>
+        <div>
+          <p style="margin:0 0 0.25em;"><strong><code>.claude/agents/adversarial-statistician.md</code></strong></p>
+          <pre><code class="language-markdown">---
+name: adversarial-statistician
+description: Reviews an analysis from the
+  position that it is probably wrong.
+tools: Read, Grep, Glob
+---
+Check sample independence, NA/zero handling,
+and multiple testing. Report file + line.</code></pre>
+        </div>
+      </div>
+      <p style="margin-top:0.4em;"><em>An agent that agrees with you is not doing the job.</em> Give reviewers read-only tools only.</p>
+    </section>
+
+    <!-- 26. LIVE DEMOS: SUBAGENT, ORCHESTRATOR, SWARM -->
+    <section>
+      <span class="meta"><span class="badge demo">Live Demos</span> Multi-Agent Patterns in Claude Code</span>
+      <h2>Subagent → Orchestrator → Swarm</h2>
+      <div class="three-col" style="margin-top:0.5em;">
+        <div class="card accent">
+          <h4>A. Single Subagent</h4>
+          <p>Spawn 1 read-only <code>adversarial-statistician</code> on Day 1's <code>analyse.py</code> + <code>samples.json</code>. Main context stays clean; returns a 5-line verdict.</p>
+        </div>
+        <div class="card ok">
+          <h4>B. Orchestrator (1 → 3)</h4>
+          <p>Launch <code>adversarial-statistician</code>, <code>reproducibility-auditor</code>, and <code>data-governance-reviewer</code> in parallel. <em>The output is the disagreement.</em></p>
+        </div>
+        <div class="card warn">
+          <h4>C. Sharded Swarm</h4>
+          <p>Split <code>references.txt</code> into 3 shards (1–5, 6–10, 11–15). Separate output TSVs (no shared writes); final pass merges &amp; verifies.</p>
+        </div>
+      </div>
+      <a class="cta-link" href="./multi-agent-demo.html" target="_blank" rel="noopener">▶ Open Interactive Visualiser (jaydata.bio/education/multi-agent-demo.html)</a>
+      <aside class="notes">Click the button to step through A, B, and C live in the browser before launching Exercise 2.</aside>
+    </section>
+
+    <!-- 27. HANDS-ON EXERCISE 2: PUBMED AUDIT -->
+    <section>
+      <span class="meta"><span class="badge exercise">Exercise 2 · 25 min + 10 min Debrief</span> Day 2 Hands-On</span>
+      <h2>Audit a reference list against PubMed</h2>
+      <p>Closing the loop on Topaz et al. (<em>Lancet</em> 2026) using <code>references.txt</code> (15 entries: real papers, 1 title typo, 1 arXiv preprint, 1 fabricated 2025 citation).</p>
+      <table class="phase-table" style="margin-top:0.45em;">
+        <thead><tr><th>Step</th><th>Pattern</th><th>What to watch</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>One agent, no loop</td><td>Baseline time and <code>/context</code> growth</td></tr>
+          <tr><td>2</td><td>Subagents (groups of 5)</td><td>Each writes its own <code>results_&lt;group&gt;.tsv</code>; compare main context</td></tr>
+          <tr><td>3</td><td>3-round retry loop</td><td>Re-query unresolved rows by author+year &amp; title; recovers #13, never guesses a PMID</td></tr>
+          <tr><td>4</td><td>Manual verification</td><td>Open 3 "found" PMIDs yourself — did any match the wrong paper?</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 27b. SIX LESSONS FROM REAL WORKFLOWS -->
+    <section>
+      <span class="meta">Field Notes · Six Battle-Tested Lessons</span>
+      <h2>What real life-science workflows teach you</h2>
+      <table class="phase-table" style="margin-top:0.45em;">
+        <thead><tr><th>Workflow</th><th>The lesson</th></tr></thead>
+        <tbody>
+          <tr><td>Variant → decision</td><td>Curated sources need their review status, or they mislead</td></tr>
+          <tr><td>Target dossier</td><td>Expression is the weakest evidence and the most cited</td></tr>
+          <tr><td>Biomarker brief</td><td>An agent's silence about a decision is not the absence of one</td></tr>
+          <tr><td>Paper → claim</td><td>Insist on retrieval; a fluent summary of an unread paper is the danger</td></tr>
+          <tr><td>Adversarial review</td><td>The output is the disagreement, not the consensus</td></tr>
+          <tr><td>Internal MCP</td><td>The controls are bolted on, and nothing stops you if you skip them</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 28. DAY 2 PART 6 DIVIDER -->
+    <section class="divider-slide">
+      <span class="meta">Day 2 · Part 6 · 5:00–6:00 CET</span>
+      <h1>Research Workflows,<br><em>Governance &amp; Second Brain</em></h1>
+      <p>Standing rules, a personal research wiki, and a practical AI use policy for your lab.</p>
+    </section>
+
+    <!-- 29. RULE FILES & SECOND BRAIN DEMO -->
+    <section>
+      <span class="meta"><span class="badge demo">Live Demo 4</span> Standing Rules &amp; Research Wiki</span>
+      <h2><code>CLAUDE.md</code> + Karpathy-style Second Brain</h2>
+      <div class="two-col" style="margin-top:0.5em;">
+        <div>
+          <ul>
+            <li><strong>Rule files:</strong> <code>CLAUDE.md</code> / <code>AGENTS.md</code> in project root — standing instructions loaded every session.</li>
+            <li><strong>Second Brain:</strong> Drop PDFs into <code>raw/</code> → Claude compiles linked <code>wiki/</code> notes → view graph in Obsidian.</li>
+            <li><strong>Worked example:</strong> Akbari et al. &amp; Barton et al. (2026) ancient-DNA papers linked by shared authors, methods &amp; concepts.</li>
+          </ul>
+        </div>
+        <div class="img-frame med">
+          <img src="assets/images/second-brain-obsidian-graph.png" alt="Obsidian Second Brain graph">
+        </div>
+      </div>
+    </section>
+
+    <!-- 29b. REPRODUCIBILITY & AUDIT TRAILS -->
+    <section>
+      <span class="meta">Publishing · Reproducibility</span>
+      <h2>What to commit alongside an agent-assisted manuscript</h2>
+      <div class="two-col" style="margin-top:0.55em;">
+        <div class="card ok">
+          <h4>In your Git repository</h4>
+          <ul>
+            <li>Pinned input paths, random seeds, and environment lockfiles</li>
+            <li><code>CLAUDE.md</code> + <code>.claude/skills/</code> + <code>.claude/agents/</code></li>
+            <li>Independent checker scripts (<code>check.py</code> / unit tests)</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h4>In your Methods section</h4>
+          <ul>
+            <li>Which coding harness and model were used (e.g. Claude Code / Sonnet 5.5)</li>
+            <li>What was human-verified (statistics, figures, every citation)</li>
+            <li>Confirmation that no restricted data left approved infrastructure</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 29c. MONDAY MORNING: 30-DAY PLAN -->
+    <section>
+      <span class="meta">Adoption · What to Do on Monday</span>
+      <h2>A 30-day adoption plan for your lab</h2>
+      <div class="four-col" style="margin-top:0.6em;">
+        <div class="card accent"><h4>Week 1</h4><p>Pick one active repo. Add a 10-line <code>CLAUDE.md</code> and use <code>Plan</code> mode before coding.</p></div>
+        <div class="card ok"><h4>Week 2</h4><p>Write your first <code>SKILL.md</code> (e.g. lab figure standards or QC checklist).</p></div>
+        <div class="card warn"><h4>Week 3</h4><p>Add one read-only adversarial reviewer in <code>.claude/agents/</code>.</p></div>
+        <div class="card"><h4>Week 4</h4><p>Commit <code>.claude/</code> to Git and agree on a 1-page lab AI use policy.</p></div>
+      </div>
+    </section>
+
+    <!-- 30. LAB AI POLICY & CLOSING POLL -->
+    <section>
+      <span class="meta">Governance &amp; Closing Poll</span>
+      <h2>Four rules for a lab AI use policy</h2>
+      <div class="two-col" style="margin-top:0.5em;">
+        <div class="card">
+          <h4>Practical baseline</h4>
+          <ol>
+            <li><strong>Data boundary:</strong> No patient or unpublished data on free/training tiers.</li>
+            <li><strong>Independent checks:</strong> Every number, figure, and citation verified outside the generating turn.</li>
+            <li><strong>Shared conventions:</strong> Commit <code>CLAUDE.md</code>, <code>.claude/skills/</code>, and <code>.claude/agents/</code> to Git.</li>
+            <li><strong>Transparency:</strong> Record which models, skills, and checks were used.</li>
+          </ol>
+        </div>
+        <div class="card accent">
+          <h4>Closing Poll (1–5)</h4>
+          <p style="margin-top:0.4em;color:var(--ink);">1. How much could AI <em>help</em> your work over the next 12 months?</p>
+          <p style="margin-top:0.4em;color:var(--ink);">2. How much <em>risk</em> could AI create for your work over the next 12 months?</p>
+          <p style="margin-top:0.6em;"><strong>Q&amp;A</strong> · All slides, demos &amp; downloads stay live at <code>jaydata.bio/education</code>.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    width: 1120,
+    height: 680,
+    margin: 0.06,
+    plugins: [ RevealHighlight, RevealNotes ]
+  });
+</script>
+</body>
+</html>
