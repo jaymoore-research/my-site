@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lab-KG-OS — Epistemic Knowledge Graph &amp; Physics Co-Simulation for Autonomous Labs</title>
-  <meta name="description" content="Proof-of-concept demo of Lab-KG-OS: multi-level epistemic Lab Knowledge Graph, Protocol-IR lowering, and dual-layer PyLabRobot + 1 kHz full solid-body MuJoCo co-simulation.">
+  <title>Mechanyx — 24/7 Trusted Lab Automation for 0-to-1 Science</title>
+  <meta name="description" content="Mechanyx proof-of-concept demo: 24/7 trusted lab automation for 0-to-1 science powered by Lab-KG-OS epistemic knowledge graphs, dual-layer PyLabRobot + 1 kHz MuJoCo co-simulation, rapid hardware modulation, and a cross-lab Data Foundry for World Action Models.">
   <style>
     :root {
       --bg: #0b0f17;
@@ -183,24 +183,24 @@
 <body>
   <div class="wrap">
     <nav class="nav">
-      <div class="nav-brand">Lab-KG-OS &middot; Co-Simulation Proof of Concept</div>
+      <div class="nav-brand">Mechanyx &middot; 24/7 Lab Automation for 0-to-1 Science</div>
       <div class="nav-links">
         <a href="#demos">Live Videos</a>
         <a href="#protocol-ir">Protocol-IR Results</a>
-        <a href="#architecture">KG &amp; Physics Stack</a>
+        <a href="#architecture">4-Pillar Stack</a>
         <a href="https://github.com/neurogenomics/lab-equipment-automation" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
         <a href="https://jaydata.bio/">jaydata.bio</a>
       </div>
     </nav>
 
     <header>
-      <div class="eyebrow">Working Proof of Concept &middot; Real Multi-Lab Co-Simulation</div>
-      <h1>Compile wet-lab protocols into physics-verified, multi-vendor lab automation</h1>
+      <div class="eyebrow">Mechanyx &middot; Working Proof of Concept &middot; Real Multi-Lab Co-Simulation</div>
+      <h1>24/7 trusted lab automation for 0-to-1 science</h1>
       <p class="lead">
-        <strong>Lab-KG-OS</strong> pairs a multi-level epistemic <strong>Lab Knowledge Graph</strong> with
-        <strong>dual-layer co-simulation</strong>: real <strong>PyLabRobot / Opentrons API v2</strong> liquid
-        handling (tip &amp; volume tracking) coupled to <strong>1 kHz full solid-body MuJoCo rigid-body physics</strong>
-        for robot-arm handoffs—grounded across three real UK laboratories (RFI Harwell, Imperial Hackspace, Skene Lab Uren 7F).
+        <strong>Mechanyx</strong> closes the 0-to-1 translation gap between manual frontier biology and $2M+ pharma workcells.
+        Powered by our multi-level epistemic <strong>Lab Knowledge Graph (Lab-KG-OS)</strong>, we compile wet-lab protocols into
+        the right physical form factor, validate every fluidic and mechanical step in <strong>dual-layer PyLabRobot + 1 kHz full solid-body MuJoCo co-simulation</strong>,
+        modulate existing benchtop equipment with 3D-printed hardware and non-invasive KVM bridges, and log every run into a cross-lab Data Foundry for World Action Models (WAMs).
       </p>
       <div class="cta-row">
         <a class="btn primary" href="#demos">Watch 4 Lab Co-Sim Videos</a>
@@ -312,18 +312,18 @@
     </section>
 
     <section id="architecture">
-      <h2>Underlying Architecture</h2>
+      <h2>Mechanyx: Four Interlocking Pillars</h2>
       <p class="sec-sub">
-        Every pipeline compiles declaratively from <code>pipeline.manifest.json</code> through
+        Every deployment compiles declaratively from <code>pipeline.manifest.json</code> through
         <code>validate &rarr; guard &rarr; emit &rarr; SHA-256 build.lock.json</code>.
       </p>
       <div class="grid-3">
         <div class="card">
-          <h3>1. Multi-Level Lab Knowledge Graph</h3>
+          <h3>1. Epistemic Lab Knowledge Graph</h3>
           <p>
             Models real facilities across <strong>8 ontology layers</strong> with metric 3D paths,
             <strong>T0&ndash;T3 epistemic confidence tiers</strong> (quarantining assumptions until bench-verified),
-            and <strong>6 continuous verification gates</strong> (schema, richness, provenance, physics, reachability, sim-vs-real).
+            and <strong>6 continuous verification gates</strong> to guide tool choice and block safety/physics errors.
           </p>
           <div class="tag-list">
             <span class="tag">spatial</span><span class="tag">equipment</span><span class="tag">fluidics</span>
@@ -332,11 +332,11 @@
           </div>
         </div>
         <div class="card">
-          <h3>2. Dual-Layer Physics Co-Simulation</h3>
+          <h3>2. Automation-in-the-Loop &amp; Co-Sim</h3>
           <p>
             Liquid handling runs in real offline <strong>PyLabRobot / Opentrons API v2</strong> with tip &amp; volume tracking.
             Robot-arm handoffs run in <strong>1 kHz MuJoCo</strong> with <code>&lt;freejoint/&gt;</code> labware,
-            <code>-9.81 m/s&sup2;</code> gravity, elliptic friction cones, and falsification tests (freefall drop, 0 N jaw drop, solid-barrier injection).
+            elliptic friction cones, and falsification tests (freefall drop, 0 N jaw drop, solid-barrier injection).
           </p>
           <div class="tag-list">
             <span class="tag">PyLabRobot 0.2.2</span><span class="tag">OT-2 API v2.19</span>
@@ -344,22 +344,22 @@
           </div>
         </div>
         <div class="card">
-          <h3>3. Brownfield Integration &amp; Low-Cost Arms</h3>
+          <h3>3. Rapid Hardware Modulation &amp; WAM Foundry</h3>
           <p>
-            Error-tolerance sweeps showed a 3D-printed parallel gripper (<code>ggao50</code>) lifts sub-&pound;1k
-            <strong>SO-ARM101</strong> arms from <strong>0% to 90&ndash;100%</strong> plate-transfer reliability (3.0 mm XY error).
-            Locked vendor PCs (VENUS, WinLissy, MassLynx) connect non-invasively via external HDMI+USB-HID KVM bridges and backlit camera-trap QC.
+            3D-printed parallel grippers (<code>ggao50</code>) lift sub-&pound;1k <strong>SO-101</strong> arms from
+            <strong>0% to 90&ndash;100%</strong> plate-transfer reliability (3.0 mm XY error). External KVM bridges connect
+            locked vendor PCs, while synchronised multi-camera &amp; servo telemetry feeds a cross-lab <strong>Data Foundry</strong> for World Action Models.
           </p>
           <div class="tag-list">
             <span class="tag">ggao50 STL</span><span class="tag">SO-101</span><span class="tag">B601-RS</span>
-            <span class="tag">PF400</span><span class="tag">KVM Bridge</span>
+            <span class="tag">KVM Bridge</span><span class="tag">LeRobot v2 / WAM</span>
           </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>Built with <strong>Lab-KG-OS</strong> + <strong>PyLabRobot</strong> + <strong>MuJoCo 4</strong> &middot; Imperial College London / Skene Lab</div>
+      <div><strong>Mechanyx</strong> &middot; Powered by Lab-KG-OS + PyLabRobot + MuJoCo 4 &middot; Imperial College London / UK DRI</div>
       <div>
         <a href="https://github.com/neurogenomics/lab-equipment-automation" target="_blank" rel="noopener">github.com/neurogenomics/lab-equipment-automation</a>
       </div>
