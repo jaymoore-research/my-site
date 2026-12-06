@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>iah-ot2-bench — Co-Simulation Report</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0f141c;color:#e6edf3;margin:0;padding:24px;}
+h1{margin:0 0 6px;font-size:24px;} .sub{color:#8b949e;margin-bottom:20px;font-size:14px;}
+.pill-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.pill{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:10px 14px;font-size:13px;}
+.pill b{color:#58a6ff;} .pill.green b{color:#3fb950;}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin-bottom:18px;}
+.meta{color:#8b949e;font-size:13px;margin:0 0 12px;}
+.star-deck{position:relative;height:92px;background:#0d1117;border:1px solid #30363d;border-radius:6px;margin-bottom:14px;}
+.carrier{position:absolute;top:8px;bottom:8px;background:#1f6feb33;border:1px solid #58a6ff;border-radius:4px;padding:4px;box-sizing:border-box;font-size:11px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;}
+.ot-deck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin-bottom:14px;}
+.slot{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:4px;}
+.slot.filled{border-color:#3fb950;background:#23863622;} .slot.trash{border-color:#d29922;background:#9e6a0322;}
+.plates{display:flex;gap:16px;flex-wrap:wrap;} .plate-card h4{margin:0 0 6px;font-size:13px;color:#c9d1d9;}
+.plate-grid{display:grid;grid-template-columns:repeat(12,14px);gap:3px;background:#0d1117;padding:8px;border-radius:6px;border:1px solid #30363d;}
+.w{width:14px;height:14px;border-radius:50%;background:#21262d;} .w.fill{background:#2f81f7;box-shadow:0 0 4px #58a6ff;}
+table{width:100%;border-collapse:collapse;font-size:13px;} th,td{text-align:left;padding:8px;border-bottom:1px solid #21262d;}
+th{color:#8b949e;} .ok{color:#3fb950;font-weight:600;}
+</style></head><body>
+<h1>IAH BioLab: OT-2 Co-Sim Liquid Handling & SO-101 Sample Transfer</h1>
+<div class="sub">Co-Simulation Architecture: <b>PyLabRobot (pylabrobot_chatterbox_v0.2.2)</b> for Liquid Handling + <b>MuJoCo 1 kHz Full Solid-Body Physics</b> for Robot-Arm Handoffs + <b>Lab-KG-OS</b> Guardrails</div>
+<div class="pill-row">
+  <div class="pill green">Liquid Engine: <b>PyLabRobot (1600 µL, conserved=True)</b></div>
+  <div class="pill green">MuJoCo Physics: <b>24,651 mj_steps · CLIPS: 0</b></div>
+  <div class="pill">Disposable Tips: <b>8</b></div>
+  <div class="pill">Max Tilt: <b>2.10&deg;</b></div>
+</div>
+<section class="card"><h3>iah_ot2 — PyLabRobot.OTDeck (11-slot Opentrons OT-2)</h3><p class="meta">Size: 624.3 × 565.2 × 0 mm · Dispensed: <b>1600 µL</b> · Source depleted: 1600 µL · Disposable tips: <b>8</b> · Conserved: <b>True</b></p><div class="ot-deck"><div class="slot filled"><span>Slot 10</span><b>iah_ot2_tips_300uL</b></div><div class="slot filled"><span>Slot 11</span><b>iah_ot2_tips_300uL_2</b></div><div class="slot trash"><span>Slot 12</span><b>Trash</b></div><div class="slot filled"><span>Slot 7</span><b>iah_ot2_reagent_reservoir</b></div><div class="slot"><span>Slot 8</span><b>Empty</b></div><div class="slot"><span>Slot 9</span><b>Empty</b></div><div class="slot"><span>Slot 4</span><b>Empty</b></div><div class="slot"><span>Slot 5</span><b>Empty</b></div><div class="slot"><span>Slot 6</span><b>Empty</b></div><div class="slot"><span>Slot 1</span><b>Empty</b></div><div class="slot"><span>Slot 2</span><b>Empty</b></div><div class="slot filled"><span>Slot 3</span><b>iah_assay_plate</b></div></div><div class="plates"><div class="plate-card"><h4>iah_assay_plate — 1600 µL (32/96 wells)</h4><div class="plate-grid"><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w fill"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div><div class="w"></div></div></div></div></section>
+<section class="card"><h3>MuJoCo 1 kHz Full-Solid Robot-Arm Handoff Telemetry</h3>
+<table><thead><tr><th>Op</th><th>Robot</th><th>Labware</th><th>Route</th><th>Place Err</th><th>Max Tilt</th><th>Peak &tau;</th><th>Status</th></tr></thead>
+<tbody><tr><td>iah_plate_to_centrifuge</td><td>so101_iah_bridge</td><td>iah_assay_plate</td><td>iah_ot2:slot_plate &rarr; iah_centrifuge</td><td>1.24 mm</td><td>2.10&deg;</td><td>3.35 N&middot;m</td><td class="ok">PASS</td></tr><tr><td>iah_plate_to_wet_ice</td><td>so101_iah_bridge</td><td>iah_assay_plate</td><td>iah_centrifuge &rarr; iah_wet_ice</td><td>0.61 mm</td><td>0.56&deg;</td><td>3.35 N&middot;m</td><td class="ok">PASS</td></tr></tbody></table></section>
+</body></html>
